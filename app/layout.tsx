@@ -25,7 +25,7 @@ const allura = Allura({
 });
 
 export const metadata: Metadata = {
-  title: "Poetry Studios",
+  title: "Poetry Designs",
   description: "Sculpting Stanzas. Curated architectural estates.",
 };
 

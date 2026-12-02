@@ -57,7 +57,8 @@ export default function SiteHeader() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  if (pathname === "/studio" || pathname.startsWith("/studio/")) return null;
+  if (pathname === "/studio" || pathname.startsWith("/studio/") ||
+    pathname.startsWith("/ecohomes/")) return null;
 
   return (
     <header className={`black-hero__header${!isVisible ? " black-hero__header--hidden" : ""}`}>

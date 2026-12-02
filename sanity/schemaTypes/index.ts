@@ -4,7 +4,8 @@ import { article } from './article'
 import { jobOpening } from './jobOpening'
 import { certificate } from './certificate'
 import { instagramReel } from './instagramReel'
+import { ecoProject } from './ecoProject'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [project, article, jobOpening, certificate, instagramReel],
+  types: [project, ecoProject, article, jobOpening, certificate, instagramReel],
 }

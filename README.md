@@ -51,3 +51,9 @@ If Studio displays **Connect this studio to your project**, use **Add developmen
 The local Studio at `/studio` and the [hosted Studio](https://www.sanity.io/@oHdllsxcg/studio/htodbd51hxl3657anwpvkpys/default/structure) share the same production dataset. On the production website, `/studio` opens that hosted Studio. Publishing a document updates its content, but schema changes also need a Studio deployment before new document types appear in the hosted editor. Sign in to the CLI with the Poetry account using `npx sanity login`, then run `npm run cms:deploy` to update the existing hosted Studio. `npm run cms:build` checks its standalone build without deploying. This is separate from deploying the Next.js website.
 
 Run `npm test` for URL, feed and content-normalization checks, and `npm run build` to check the production build. Sanity Studio access requires a Sanity account with access to this project's dataset.
+
+## Eco Homes and floor plan requests
+
+In Studio, create one **Eco Homes** document per home. Generate the slug from the project code and set the display order. Upload the collage cover and at least one design highlight with its own image. Add a detail hero, confirmed specifications, gallery images, and a tour URL where available. The detail page uses the collage cover if a separate hero is omitted. Publish to make the project visible. The collage and detail pages read the same published Eco Homes records, separately from Projects.
+
+For delivery, set the server environment variables in `.env.example` with a verified Resend sender and the nominated recipient. Local requests run in preview mode by default. For a delivery test with published records, set `FLOOR_PLAN_ALLOW_DEV_EMAIL=1` locally and point `FLOOR_PLAN_TO` at a test inbox. Keep the floor plan files outside public website content.

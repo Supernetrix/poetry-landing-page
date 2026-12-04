@@ -213,6 +213,7 @@ button.eco-action { border: 0; cursor: pointer; }
 .eco-gallery__count { position: absolute; top: 12px; right: 12px; padding: 6px 12px; background: rgba(var(--c-shadow-rgb), .8); color: #fff; border-radius: 999px; pointer-events: none; }
 .eco-gallery__thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 13px; }
 .eco-gallery__thumbs button { position: relative; aspect-ratio: 1.85; cursor: pointer; overflow: hidden; border-radius: 4px; }
+.eco-gallery__thumbs button[aria-current="true"]::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--c-btn); border-radius: inherit; pointer-events: none; }
 .eco-gallery-viewer {
   position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
   margin: 0; padding: 76px 32px 24px; border: 0; background: transparent; color: #fff;

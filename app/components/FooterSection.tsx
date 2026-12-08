@@ -2,6 +2,7 @@
 
 import { useMobile } from "../hooks/useMobile";
 import { ENQUIRY_EMAIL } from "../lib/enquiry-email";
+import EnquiryForm from "./EnquiryForm";
 
 export default function FooterSection() {
   const isMobile = useMobile();
@@ -13,7 +14,7 @@ export default function FooterSection() {
       id="footer"
       style={{
         position: "relative",
-        background: "var(--c-text)",
+        background: "var(--c-btn-hover)",
         overflow: "hidden",
         fontFamily: "'Barlow', Helvetica, sans-serif",
         color: "var(--c-bg)",
@@ -51,32 +52,17 @@ export default function FooterSection() {
 
         {/* CTA button */}
         <div style={{ display: "flex", justifyContent: "center", marginBottom: isMobile ? 56 : 96 }}>
-          <button
-            style={{
-              background: "var(--c-bg)",
-              color: "var(--c-text)",
-              border: "none",
-              padding: "18px 48px",
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: "0.25em",
-              textTransform: "uppercase",
-              fontFamily: "inherit",
-              cursor: "pointer",
-            }}
-          >
-            START YOUR PROJECT
-          </button>
+          <EnquiryForm source="footer" buttonClassName="footer-enquiry-button" label="Start your project" />
         </div>
 
         {/* Divider */}
-        <div style={{ height: 1, background: "rgba(var(--c-bg-rgb), 0.1)", marginBottom: isMobile ? 40 : 56 }} />
+        <div style={{ height: 1, background: "rgba(var(--c-bg-rgb), 0.24)", marginBottom: isMobile ? 40 : 56 }} />
 
         {/* Bottom grid */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr 1fr",
+            gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "repeat(3, minmax(0, 1fr))",
             gap: isMobile ? 36 : 40,
             alignItems: "start",
           }}
@@ -110,7 +96,7 @@ export default function FooterSection() {
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <a
                 href={`mailto:${ENQUIRY_EMAIL}`}
-                style={{ fontSize: 13, fontWeight: 300, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em" }}
+                style={{ fontSize: 13, fontWeight: 300, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em", overflowWrap: "anywhere" }}
               >
                 {ENQUIRY_EMAIL}
               </a>

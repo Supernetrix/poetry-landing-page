@@ -44,7 +44,7 @@ export async function POST(request: Request) {
         from,
         to: [ENQUIRY_EMAIL],
         reply_to: email,
-        subject: "Eco Homes enquiry",
+        subject: data.source === "homepage" || data.source === "footer" ? "Poetry Designs website enquiry" : "Eco Homes enquiry",
         text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone}`, ...(message ? ["", message] : [])].join("\n"),
       }),
       signal: AbortSignal.timeout(10000),

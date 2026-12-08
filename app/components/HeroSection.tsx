@@ -1,6 +1,4 @@
-"use client";
-
-import { ENQUIRY_EMAIL } from "../lib/enquiry-email";
+import EnquiryForm from "./EnquiryForm";
 
 export default function HeroSection() {
   return (
@@ -19,9 +17,7 @@ export default function HeroSection() {
         <div className="black-hero__cta">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="black-hero__house" src="/logo.png" alt="" />
-          <a href={`mailto:${ENQUIRY_EMAIL}`} className="black-hero__enquire">
-            ENQUIRE
-          </a>
+          <EnquiryForm source="homepage" buttonClassName="black-hero__enquire" />
         </div>
       </div>
     </section>

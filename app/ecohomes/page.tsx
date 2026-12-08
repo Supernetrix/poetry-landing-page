@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import verandaImage from "../../public/eco-homes-icons/veranda.png";
 import { getEcoProjects } from "../lib/eco-projects";
-import { EcoEnquiryButton, EcoEnquiryDialog } from "./EcoEnquiry";
+import EnquiryForm from "../components/EnquiryForm";
 import EcoPrinciples from "./EcoPrinciples";
 import "./eco-homes.css";
 
@@ -79,7 +79,7 @@ export default async function EcoHomesRoute() {
             <p className="eco-marker">Homes in progress</p>
             <h2 id="eco-collage-title">Our Eco Homes</h2>
             <p>A growing collection of thoughtfully designed homes that are climate-responsive, efficient and built for long-term living.</p>
-            <EcoEnquiryButton label="Enquire" />
+            <EnquiryForm source="ecoHomes" buttonClassName="eco-action" />
           </header>
           {projects.map((project, index) => (
             <article key={project._id} id={index === 0 ? "eco-projects" : undefined} className="eco-collage__card">
@@ -94,7 +94,6 @@ export default async function EcoHomesRoute() {
         </section>
         <footer className="eco-footer"><Wordmark /><span>Perfection in Details</span></footer>
       </div>
-      <EcoEnquiryDialog />
     </main>
   );
 }

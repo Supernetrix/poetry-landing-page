@@ -6,10 +6,11 @@ import Link from "next/link";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/sanity/lib/image";
 import "./ProjectDetail.css";
-import ProjectFloorPlansRequest from "./ProjectFloorPlansRequest";
+import FloorPlanRequest from "./FloorPlanRequest";
 import { getYouTubeId } from "../lib/social";
 
 export type ProjectDetailData = {
+  _id: string;
   name: string;
   intro?: string;
   note?: string;
@@ -143,6 +144,18 @@ export default function ProjectDetail({ project }: { project: ProjectDetailData 
     };
   }, [lightboxIndex, prevLightbox, nextLightbox]);
 
+  const floorPlanRequest = (
+    <FloorPlanRequest
+      projectId={project._id}
+      projectName={project.name}
+      collection="project"
+      label="Download floor plans"
+      triggerClassName="project-detail__floor-plans-btn"
+      showDownloadIcon
+      inline
+    />
+  );
+
   return (
     <article className="project-detail">
       <div className="project-detail__toolbar">
@@ -205,13 +218,13 @@ export default function ProjectDetail({ project }: { project: ProjectDetailData 
             {craftParagraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
-            <ProjectFloorPlansRequest projectName={project.name} inline />
+            <div className="project-detail__floor-plans-inline">{floorPlanRequest}</div>
           </div>
         </section>
       )}
 
       {!craftParagraphs.length && !craftImage ? (
-        <ProjectFloorPlansRequest projectName={project.name} />
+        <div className="project-detail__floor-plans-bar">{floorPlanRequest}</div>
       ) : null}
 
       {photos.length > 0 ? (

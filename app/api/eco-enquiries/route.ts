@@ -1,3 +1,5 @@
+import { ENQUIRY_EMAIL } from "../../lib/enquiry-email";
+
 function error(message: string, status: number) {
   return Response.json({ error: message }, { status });
 }
@@ -40,7 +42,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
-        to: ["hello@poetryconstructions.com"],
+        to: [ENQUIRY_EMAIL],
         reply_to: email,
         subject: "Eco Homes enquiry",
         text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone}`, ...(message ? ["", message] : [])].join("\n"),

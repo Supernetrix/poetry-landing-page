@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EcoProjectGallery from "../../components/EcoProjectGallery";
-import EcoFloorPlanRequest from "../EcoFloorPlanRequest";
+import FloorPlanRequest from "../../components/FloorPlanRequest";
 import { ecoStatus, getEcoProject, getEcoProjects, type EcoImage } from "../../lib/eco-projects";
 import { getYouTubeId } from "../../lib/social";
 import "../eco-homes.css";
@@ -71,7 +71,7 @@ export default async function EcoProjectPage({ params }: Props) {
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}</dl>
           )}
-          <EcoFloorPlanRequest projectId={project._id} projectName={project.name} label="Download Floor Plans" showDownloadIcon inline />
+          <FloorPlanRequest projectId={project._id} projectName={project.name} collection="ecoProject" label="Download Floor Plans" showDownloadIcon inline />
         </div>
         {Boolean(project.designHighlights?.length) && (
           <section className="eco-section" aria-labelledby="eco-highlights">

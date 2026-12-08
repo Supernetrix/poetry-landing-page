@@ -1,6 +1,7 @@
 "use client";
 
 import { useMobile } from "../hooks/useMobile";
+import { ENQUIRY_EMAIL } from "../lib/enquiry-email";
 
 export default function FooterSection() {
   const isMobile = useMobile();
@@ -108,10 +109,10 @@ export default function FooterSection() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <a
-                href="mailto:hello@poetryconstructions.com"
+                href={`mailto:${ENQUIRY_EMAIL}`}
                 style={{ fontSize: 13, fontWeight: 300, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em" }}
               >
-                hello@poetryconstructions.com
+                {ENQUIRY_EMAIL}
               </a>
               <a
                 href="tel:+919999999999"

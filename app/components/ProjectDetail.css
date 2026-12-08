@@ -239,19 +239,8 @@
   transition: color 180ms ease, border-color 180ms ease, opacity 180ms ease;
 }
 
-.project-detail__floor-plans-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  box-shadow: none;
-}
-
-.project-detail__floor-plans-icon svg {
+.project-detail__floor-plans-btn svg {
+  order: -1;
   width: 14px;
   height: 14px;
 }
@@ -263,119 +252,6 @@
   transform: none;
   box-shadow: none;
   opacity: 1;
-}
-
-.project-detail__floor-plans-btn:hover .project-detail__floor-plans-icon,
-.project-detail__floor-plans-btn:focus-visible .project-detail__floor-plans-icon {
-  background: transparent;
-}
-
-.project-detail__modal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(20, 16, 12, 0.62);
-  backdrop-filter: blur(6px);
-}
-
-.project-detail__modal-panel {
-  position: relative;
-  width: min(100%, 480px);
-  max-height: min(92vh, 720px);
-  overflow: auto;
-  padding: clamp(28px, 4vw, 36px);
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
-}
-
-.project-detail__modal-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  border: 0;
-  background: transparent;
-  color: var(--pd-ink);
-  font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.project-detail__modal-panel h2 {
-  margin-bottom: 10px;
-  font-size: 18px;
-  letter-spacing: 0.14em;
-}
-
-.project-detail__modal-lead {
-  margin: 0 0 24px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--pd-ink);
-}
-
-.project-detail__modal-lead strong {
-  font-weight: 600;
-}
-
-.project-detail__modal-form {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.project-detail__modal-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.project-detail__modal-form label span {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--pd-label);
-}
-
-.project-detail__modal-form input,
-.project-detail__modal-form textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #ddd4c8;
-  border-radius: 6px;
-  font: inherit;
-  font-size: 15px;
-  color: #3e342c;
-}
-
-.project-detail__modal-form textarea {
-  resize: vertical;
-  min-height: 96px;
-}
-
-.project-detail__modal-submit {
-  margin-top: 8px;
-  padding: 14px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--pd-label);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.project-detail__modal-submit:hover,
-.project-detail__modal-submit:focus-visible {
-  background: #6f4528;
 }
 
 .project-detail__gallery,

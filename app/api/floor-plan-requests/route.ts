@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/lib/client";
+import { ENQUIRY_EMAIL } from "../../lib/enquiry-email";
 
 const LOOKUP = defineQuery(`*[_id == $id && _type == $collection][0]{name, "code": select(_type == "ecoProject" => code)}`);
 const published = client.withConfig({ useCdn: false, perspective: "published" });
@@ -47,18 +48,17 @@ export async function POST(request: Request) {
 
     const apiKey = process.env.RESEND_API_KEY;
     const from = process.env.FLOOR_PLAN_FROM;
-    const recipient = process.env.FLOOR_PLAN_TO;
     if (process.env.NODE_ENV === "development" && !process.env.FLOOR_PLAN_ALLOW_DEV_EMAIL) {
       return Response.json({ preview: true });
     }
-    if (!apiKey || !from || !recipient) return error("Enquiries are temporarily unavailable. Please try again later.", 503);
+    if (!apiKey || !from) return error("Enquiries are temporarily unavailable. Please try again later.", 503);
 
     const result = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
-        to: [recipient],
+        to: [ENQUIRY_EMAIL],
         reply_to: email,
         subject: `Floor plan enquiry: ${project.name.replace(/[\r\n]/g, " ")}`,
         text: [

@@ -1,5 +1,7 @@
 "use client";
 
+import { ENQUIRY_EMAIL } from "../lib/enquiry-email";
+
 export default function HeroSection() {
   return (
     <section className="black-hero" aria-label="Poetry Designs">
@@ -17,7 +19,7 @@ export default function HeroSection() {
         <div className="black-hero__cta">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="black-hero__house" src="/logo.png" alt="" />
-          <a href="mailto:hello@poetryconstructions.com" className="black-hero__enquire">
+          <a href={`mailto:${ENQUIRY_EMAIL}`} className="black-hero__enquire">
             ENQUIRE
           </a>
         </div>

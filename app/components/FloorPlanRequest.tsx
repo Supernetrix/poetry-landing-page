@@ -1,17 +1,20 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
-import { EnquiryFields, EnquirySubmit } from "../components/EnquiryFields";
-import "../components/FloorPlanRequest.css";
+import { EnquiryFields, EnquirySubmit } from "./EnquiryFields";
+import "./FloorPlanRequest.css";
 
-export default function EcoFloorPlanRequest({
-  projectId, projectName, inline = false, label = "Request Floor Plan", showDownloadIcon = false,
+export default function FloorPlanRequest({
+  projectId, projectName, collection, inline = false, label = "Request Floor Plan", showDownloadIcon = false,
+  triggerClassName = "floor-plan-request__open",
 }: {
   projectId: string;
   projectName: string;
+  collection: "project" | "ecoProject";
   inline?: boolean;
   label?: string;
   showDownloadIcon?: boolean;
+  triggerClassName?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -28,7 +31,7 @@ export default function EcoFloorPlanRequest({
       const response = await fetch("/api/floor-plan-requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(data), projectId, collection: "ecoProject" }),
+        body: JSON.stringify({ ...Object.fromEntries(data), projectId, collection }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "The request could not be sent. Please try again.");
@@ -41,7 +44,7 @@ export default function EcoFloorPlanRequest({
 
   return (
     <div className={inline ? "floor-plan-request" : "floor-plan-request floor-plan-request--standalone"}>
-      <button type="button" className="floor-plan-request__open" aria-label={`${label} for ${projectName}`} onClick={() => {
+      <button type="button" className={triggerClassName} aria-haspopup="dialog" aria-label={`${label} for ${projectName}`} onClick={() => {
         if (state !== "sending") {
           setState("idle");
           setError("");

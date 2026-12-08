@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent, MouseEvent } from "react";
 import secondHeroImage from "../../public/second hero .png";
+import { ENQUIRY_EMAIL } from "../lib/enquiry-email";
 
 const sectionLinks = [
   { label: "HOME", href: "/", active: true },
@@ -89,7 +90,7 @@ export default function SecondHeroSection() {
     const subject = encodeURIComponent(`Project enquiry from ${name}`);
     const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\n\nI would like to discuss a project with Poetry Constructions.`);
 
-    window.location.href = `mailto:hello@poetryconstructions.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${subject}&body=${body}`;
   };
 
   return (

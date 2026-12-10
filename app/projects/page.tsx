@@ -3,7 +3,8 @@ import FooterSection from "../components/FooterSection";
 import { client } from "@/sanity/lib/client";
 import { PROJECTS_QUERY } from "@/sanity/lib/queries";
 
-const fetchOptions = { next: { revalidate: 60 } };
+const fetchOptions = { cache: "no-store" as const };
+const liveClient = client.withConfig({ useCdn: false });
 
 export const metadata = {
   title: "Projects — Poetry Designs",
@@ -11,7 +12,7 @@ export const metadata = {
 };
 
 export default async function ProjectsPage() {
-  const projects = await client.fetch(PROJECTS_QUERY, {}, fetchOptions);
+  const projects = await liveClient.fetch(PROJECTS_QUERY, {}, fetchOptions);
 
   return (
     <main>

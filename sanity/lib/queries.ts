@@ -4,10 +4,6 @@ export const PROJECTS_QUERY = defineQuery(
   `*[_type == "project"] | order(order asc){ _id, name, "slug": slug.current, location, year, scale, note, image, "gallery": gallery[]{ _key, _type, asset, hotspot, crop, url, caption } }`
 )
 
-export const PROJECT_SLUGS_QUERY = defineQuery(
-  `*[_type == "project" && defined(slug.current)]{ "slug": slug.current }`
-)
-
 export const PROJECT_BY_SLUG_QUERY = defineQuery(
   `*[_type == "project" && slug.current == $slug][0]{
     _id,

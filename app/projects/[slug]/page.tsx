@@ -3,18 +3,10 @@ import type { Metadata } from "next";
 import ProjectDetail from "../../components/ProjectDetail";
 import FooterSection from "../../components/FooterSection";
 import { client } from "@/sanity/lib/client";
-import { PROJECT_BY_SLUG_QUERY, PROJECT_SLUGS_QUERY } from "@/sanity/lib/queries";
+import { PROJECT_BY_SLUG_QUERY } from "@/sanity/lib/queries";
 
 const fetchOptions = { cache: "no-store" as const };
 const liveClient = client.withConfig({ useCdn: false });
-
-export async function generateStaticParams() {
-  const projects = await client.fetch(PROJECT_SLUGS_QUERY, {}, { next: { revalidate: 60 } });
-  return (projects ?? [])
-    .map((project: { slug?: string }) => project.slug)
-    .filter(Boolean)
-    .map((slug: string) => ({ slug }));
-}
 
 export async function generateMetadata({
   params,

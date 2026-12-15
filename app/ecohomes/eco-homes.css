@@ -237,10 +237,8 @@ button.eco-action { border: 0; cursor: pointer; }
   background: rgba(var(--c-text-rgb), .055);
 }
 .eco-collage__image { aspect-ratio: 3 / 2; }
-.eco-collage__card:nth-of-type(4n) .eco-collage__image { aspect-ratio: 2.5; }
-.eco-collage__image img, .eco-detail__photo img, .eco-gallery__thumbs img { object-fit: cover; }
-.eco-collage__image img { transition: transform .3s ease; }
-@media (hover: hover) { .eco-collage__image:hover img { transform: scale(1.02); } }
+.eco-collage__image img { object-fit: contain; }
+.eco-detail__photo img, .eco-gallery__thumbs img { object-fit: cover; }
 
 .eco-detail__heading { margin-block: 25px 28px; }
 .eco-detail__title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; }
@@ -390,7 +388,6 @@ button.eco-action { border: 0; cursor: pointer; }
   .eco-page h1 { font-size: 34px; overflow-wrap: anywhere; }
   .eco-page h2 { font-size: 27px; }
   .eco-collage, .eco-story { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .eco-collage__card:nth-of-type(4n) .eco-collage__image { aspect-ratio: 3 / 2; }
   .eco-detail__hero { aspect-ratio: 1.8; }
   .eco-gallery__main { aspect-ratio: 1.55; }
   .eco-highlights { grid-template-columns: 1fr; gap: 18px; }

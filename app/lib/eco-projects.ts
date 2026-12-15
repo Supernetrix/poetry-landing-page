@@ -46,12 +46,14 @@ type EcoProject<T> = {
   tourUrl?: string;
 };
 
-export type EcoListing = Pick<EcoProject<EcoImage>, "_id" | "name" | "code" | "slug" | "location" | "status" | "cover">;
+type EcoListingCover = EcoImage & { aspectRatio?: number };
+export type EcoListing = Pick<EcoProject<EcoListingCover>, "_id" | "name" | "code" | "slug" | "location" | "status" | "cover">;
 export type EcoDetail = EcoProject<EcoImage>;
 
 const ECO_LIST_QUERY = defineQuery(
   `*[_type == "ecoProject" && defined(slug.current) && defined(cover.asset)] | order(order asc, name asc, _id asc){
-    _id, name, code, "slug": slug.current, location, status, cover
+    _id, name, code, "slug": slug.current, location, status,
+    cover{asset, alt, "aspectRatio": asset->metadata.dimensions.aspectRatio}
   }`
 );
 const ECO_DETAIL_QUERY = defineQuery(
@@ -86,9 +88,10 @@ function hasImage(source?: EcoImageSource | null): source is EcoImageSource {
 export const ecoStatus = { upcoming: "Upcoming", ongoing: "Under construction", completed: "Completed" };
 
 export const getEcoProjects = cache(async (): Promise<EcoListing[]> => {
-  const projects = await published.fetch<EcoProject<EcoImageSource>[]>(ECO_LIST_QUERY, {}, fetchOptions);
+  const projects = await published.fetch<EcoProject<EcoImageSource & { aspectRatio?: number }>[]>(ECO_LIST_QUERY, {}, fetchOptions);
   return projects.map(({ _id, name, code, slug, location, status, cover }) => ({
-    _id, name, code, slug, location, status, cover: image(cover, name, 1250),
+    _id, name, code, slug, location, status,
+    cover: { ...image(cover, name, 1250), aspectRatio: cover.aspectRatio || undefined },
   }));
 });
 

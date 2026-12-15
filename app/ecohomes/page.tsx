@@ -83,10 +83,9 @@ export default async function EcoHomesRoute() {
           </header>
           {projects.map((project, index) => (
             <article key={project._id} id={index === 0 ? "eco-projects" : undefined} className="eco-collage__card">
-              <Link href={`/ecohomes/${project.slug}`} className="eco-collage__image" aria-label={`View ${project.name}`}>
+              <Link href={`/ecohomes/${project.slug}`} className="eco-collage__image" style={{ aspectRatio: project.cover.aspectRatio }} aria-label={`View ${project.name}`}>
                 <Image src={project.cover.src} alt={project.cover.alt} fill
-                  sizes={index === 3 ? "(max-width: 1320px) 92vw, 1280px" : "(max-width: 720px) 92vw, 48vw"}
-                  style={{ objectPosition: project.cover.position }} />
+                  sizes={(index + 1) % 4 === 0 ? "(max-width: 1320px) 92vw, 1280px" : "(max-width: 720px) 92vw, 48vw"} />
                 <span className="eco-collage__label">{project.code || project.name}</span>
               </Link>
             </article>

@@ -1,13 +1,14 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EnquiryFields, EnquirySubmit } from "./EnquiryFields";
 import "./FloorPlanRequest.css";
 
-export default function EnquiryForm({ source, buttonClassName, label = "Enquire" }: {
+export default function EnquiryForm({ source, buttonClassName, label = "Enquire", trailingIcon }: {
   source: "homepage" | "footer" | "ecoHomes";
   buttonClassName: string;
   label?: string;
+  trailingIcon?: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogId = useId();
@@ -44,7 +45,7 @@ export default function EnquiryForm({ source, buttonClassName, label = "Enquire"
   return (
     <>
       <button type="button" className={buttonClassName} aria-haspopup="dialog" aria-controls={dialogId} onClick={() => dialog.current?.showModal()}>
-        {label} {isEcoHomes && <span aria-hidden="true">&rarr;</span>}
+        {label} {trailingIcon ?? (isEcoHomes && <span aria-hidden="true">&rarr;</span>)}
       </button>
       <dialog id={dialogId} ref={dialog} className="floor-plan-dialog" aria-labelledby={titleId} onClose={() => {
         if (state === "done" || state === "preview") setState("idle");

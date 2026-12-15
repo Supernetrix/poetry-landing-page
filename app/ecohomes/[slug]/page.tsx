@@ -116,7 +116,7 @@ export default async function EcoProjectPage({ params }: Props) {
               <span>&larr; Previous project</span><strong>{previous.name}</strong>
             </Link>
           )}
-          <Link href="/ecohomes" className="eco-project-nav__all"><span aria-hidden="true" className="eco-project-nav__grid"><i /><i /><i /><i /></span>All Eco Homes</Link>
+          <Link href="/ecohomes#eco-collage-title" className="eco-project-nav__all"><span aria-hidden="true" className="eco-project-nav__grid"><i /><i /><i /><i /></span>All Eco Homes</Link>
           {next && (
             <Link href={`/ecohomes/${next.slug}`} className="eco-project-nav__next">
               <span>Next project &rarr;</span><strong>{next.name}</strong>

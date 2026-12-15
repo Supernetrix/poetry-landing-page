@@ -78,14 +78,13 @@ export default function FooterSection() {
                 marginBottom: 12,
               }}
             >
-              POETRY
+              POETRY DESIGNS
             </div>
-            <div style={{ fontSize: 9, fontWeight: 400, letterSpacing: "0.3em", textTransform: "uppercase", opacity: 0.4, marginBottom: 24 }}>
-              CONSTRUCTIONS · EST. 2020
-            </div>
-            <p style={{ fontSize: 13, fontWeight: 300, lineHeight: 1.8, opacity: 0.5 }}>
-              Design &amp; Build, under one roof.<br />Bangalore, India.
-            </p>
+            <address style={{ fontSize: 13, fontStyle: "normal", fontWeight: 400, lineHeight: 1.65, opacity: 0.5 }}>
+              Unit 202, A Block, Garden of Eden,<br />
+              Pattandur Agrahara, Whitefield Main Road,<br />
+              Whitefield - 560066
+            </address>
           </div>
 
           {/* Contact */}
@@ -96,15 +95,15 @@ export default function FooterSection() {
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <a
                 href={`mailto:${ENQUIRY_EMAIL}`}
-                style={{ fontSize: 13, fontWeight: 300, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em", overflowWrap: "anywhere" }}
+                style={{ fontSize: 13, fontWeight: 400, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", overflowWrap: "anywhere" }}
               >
                 {ENQUIRY_EMAIL}
               </a>
               <a
-                href="tel:+919999999999"
-                style={{ fontSize: 13, fontWeight: 300, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em" }}
+                href="https://wa.me/919686051249"
+                style={{ fontSize: 13, fontWeight: 400, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em" }}
               >
-                +91 99999 99999
+                WhatsApp Only: +91-9686051249
               </a>
             </div>
           </div>

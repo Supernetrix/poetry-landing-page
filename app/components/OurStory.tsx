@@ -48,8 +48,8 @@ export default function OurStory() {
       <StoryBlock
         title="Our Story"
         imageSide="right"
-        imageSrc="/our-story-image-1.png"
-        imageAlt="Poetry villa under the night sky"
+        imageSrc="/our-story-image-1.jpeg"
+        imageAlt="Poetry villa with a tiled entrance canopy"
         paragraphs={BLOCK_ONE}
       />
       <StoryBlock

@@ -40,22 +40,20 @@ function imageUrl(source?: SanityImageSource): string | null {
   }
 }
 
-function overlay(project: MosaicProject): { primary: string; secondary: string } {
-  const primary = project.scale
-    ? `Plot: ${project.scale}`
-    : project.name;
+function overlay(project: MosaicProject) {
+  // Existing CMS entries keep plot dimensions and built-up area in one field.
+  const [plot, builtUpArea] = project.scale?.trim().split(/\s*(?:[\u00b7\u2022|\u2013\u2014-]|\r?\n)\s*(?=approx\b)/i, 2) ?? [];
+  const primary = plot ? `Plot: ${plot.replace(/^plot:\s*/i, "")}` : project.name;
   const secondary = [project.location, project.year].filter(Boolean).join("  ·  ");
-  return { primary, secondary };
+  return { primary, builtUpArea, secondary };
 }
 
-function ProjectTile({ project, corner, sizes }: {
+function ProjectTile({ project, sizes }: {
   project: MosaicProject;
-  corner: "tl" | "bl" | "br";
   sizes: string;
 }) {
   const src = imageUrl(project.image);
   const meta = overlay(project);
-  const cardClass = `projects-mosaic__card projects-mosaic__card--${corner}`;
   const body = (
     <>
       {src ? (
@@ -65,17 +63,18 @@ function ProjectTile({ project, corner, sizes }: {
       )}
       <div className="projects-mosaic__meta">
         <span>{meta.primary}</span>
+        {meta.builtUpArea ? <span>{meta.builtUpArea}</span> : null}
         {meta.secondary ? <span>{meta.secondary}</span> : null}
       </div>
     </>
   );
 
   return project.slug ? (
-    <Link href={`/projects/${project.slug}`} className={cardClass}>
+    <Link href={`/projects/${project.slug}`} className="projects-mosaic__card">
       {body}
     </Link>
   ) : (
-    <article className={cardClass}>{body}</article>
+    <article className="projects-mosaic__card">{body}</article>
   );
 }
 
@@ -96,14 +95,13 @@ export default function ProjectsMosaic({ projects }: { projects: MosaicProject[]
               className={`projects-mosaic__group projects-mosaic__group--${full ? pattern.name : "partial"}`}
             >
               {items.map((project, index) => {
-                const corner = index === 0 || index === 2 || index === 4 ? "tl" : index === 3 ? "br" : "bl";
                 const desktopSize = full
                   ? (pattern.wide.some((slot) => slot === index) ? "45vw" : pattern.columnSize)
                   : items.length === 1 ? "100vw" : "50vw";
                 const mobileSize = !full && items.length % 2 === 1 && index === items.length - 1 ? "100vw" : "50vw";
                 const sizes = `(max-width: 720px) ${mobileSize}, ${desktopSize}`;
 
-                return <ProjectTile key={project._id} project={project} corner={corner} sizes={sizes} />;
+                return <ProjectTile key={project._id} project={project} sizes={sizes} />;
               })}
             </div>
           ))}

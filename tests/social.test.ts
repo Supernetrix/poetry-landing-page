@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getInstagramEmbedUrl, getYouTubeId, normalizeReels } from "../app/lib/social";
-import { fetchGoogleReviews, normalizeGoogleReviews } from "../app/lib/google-reviews";
+import { fetchGoogleReviews, normalizeCmsGoogleReviews, normalizeGoogleReviews } from "../app/lib/google-reviews";
 import { parseYouTubeFeed } from "../app/lib/youtube-feed";
 import { buildCareerMailto } from "../app/lib/careers";
 
@@ -117,6 +117,36 @@ test("Missing Google data never turns into a made-up score or testimonial", () =
   assert.equal(result.rating, null);
   assert.equal(result.count, null);
   assert.deepEqual(result.reviews, []);
+});
+
+test("Published CMS reviews preserve review content and attribution without inventing aggregate ratings", () => {
+  const reviews = normalizeCmsGoogleReviews([
+    { _id: "one", author: " Reviewer ", text: " Original review. ", rating: 4, url: "https://maps.app.goo.gl/example", reviewDate: "2026-12-01" },
+    { _id: "two", author: "Other reviewer", text: "Another review.", rating: 5, url: "https://www.google.com/maps/place/example" },
+    { _id: "three", author: "Third reviewer", text: "Third review.", rating: 3, url: "https://g.page/r/example/review" },
+    { _id: "four", author: "Fourth reviewer", text: "Fourth review.", rating: 5, url: "https://maps.google.com/?cid=123" },
+  ]);
+  assert.equal(reviews?.source, "cms");
+  assert.equal(reviews?.rating, null);
+  assert.equal(reviews?.count, null);
+  assert.deepEqual(reviews?.reviews.map((review) => review.id), ["one", "two", "three"]);
+  assert.deepEqual(reviews?.reviews[0], {
+    id: "one", author: "Reviewer", text: "Original review.", rating: 4,
+    url: "https://maps.app.goo.gl/example", authorUrl: null, authorPhoto: null, relativeTime: "1 Dec 2026",
+  });
+});
+
+test("CMS reviews reject incomplete, unrelated or invalid review records so the live fallback can be used", () => {
+  const validFields = { _id: "invalid", author: "Reviewer", text: "Review", rating: 4, url: "https://maps.app.goo.gl/example" };
+  assert.equal(normalizeCmsGoogleReviews([]), null);
+  assert.equal(normalizeCmsGoogleReviews([
+    { ...validFields, author: " " },
+    { ...validFields, rating: 4.5 },
+    { ...validFields, rating: 6 },
+    { ...validFields, url: "https://google.com.example.org/maps" },
+    { ...validFields, url: "https://www.google.com/search?q=review" },
+    { ...validFields, url: null },
+  ]), null);
 });
 
 test("Google reviews stay inactive without both settings and make no API calls", async () => {

@@ -1,7 +1,8 @@
 export const YOUTUBE_CHANNEL_ID = "UCymO-Nd8sTSuZkDJp3cWIbQ";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@PoetryConstructions";
-export const INSTAGRAM_URL = "https://www.instagram.com/poetry_constructions/";
-export const LINKEDIN_URL = "https://www.linkedin.com/company/poetry-design-build/";
+export const INSTAGRAM_HANDLE = "poetrydesigns_";
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
+export const LINKEDIN_URL = "https://in.linkedin.com/company/poetry-design";
 export const GOOGLE_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Poetry+Designs&query_place_id=ChIJOzi0tAQSrjsRvYVdk-XpYeE";
 
 export const REEL_LAYOUTS = ["tall", "banner", "box", "top", "split"] as const;
@@ -37,6 +38,7 @@ export type GoogleReview = {
 };
 
 export type GoogleReviews = {
+  source?: "cms";
   rating: number | null;
   count: number | null;
   url: string;
@@ -60,6 +62,17 @@ export function httpsUrl(value: unknown): string | null {
   } catch {
     return null;
   }
+}
+
+export function googleReviewSource(value: unknown): string | null {
+  const safeUrl = httpsUrl(value);
+  if (!safeUrl) return null;
+  const { hostname, pathname } = new URL(safeUrl);
+  const isGoogle = /^(?:www\.|maps\.)?google\.(?:com|co\.in|co\.uk|[a-z]{2})$/.test(hostname);
+  if (isGoogle && (hostname.startsWith("maps.") || /^\/maps(?:\/|$)/.test(pathname))) return safeUrl;
+  if (["maps.app.goo.gl", "g.page", "share.google"].includes(hostname)) return safeUrl;
+  if (hostname === "goo.gl" && pathname.startsWith("/maps/")) return safeUrl;
+  return null;
 }
 
 export function getYouTubeId(value?: string): string | null {

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import SocialMediaDialog from "./SocialMediaDialog";
-import { GOOGLE_MAPS_URL, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_CHANNEL_URL, type GoogleReviews, type InstagramReel, type SocialMedia, type YouTubeVideo } from "../lib/social";
+import { GOOGLE_MAPS_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_CHANNEL_URL, type GoogleReviews, type InstagramReel, type SocialMedia, type YouTubeVideo } from "../lib/social";
 import "./SocialsPage.css";
 
 const STUDIO = [
@@ -109,7 +109,7 @@ export default function SocialsPage({ reels, videos, reviews }: { reels: Instagr
       </header>
 
       <section className="socials-block" aria-labelledby="social-ig-title">
-        <Band label="On Instagram" href={INSTAGRAM_URL} action="Follow us" extra="@poetry_constructions" />
+        <Band label="On Instagram" href={INSTAGRAM_URL} action="Follow us" extra={`@${INSTAGRAM_HANDLE}`} />
         <h2 id="social-ig-title" className="sr-only">
           On Instagram
         </h2>
@@ -171,7 +171,7 @@ export default function SocialsPage({ reels, videos, reviews }: { reels: Instagr
             {reviews.rating !== null ? <Stars rating={reviews.rating} /> : null}
             <p className="social-reviews__label">Google Reviews</p>
             {reviews.count !== null ? <p className="social-reviews__tagline">{reviews.count} reviews</p> : null}
-            <p className="social-reviews__tagline">Reviews ordered by relevance.</p>
+            <p className="social-reviews__tagline">{reviews.source === "cms" ? "Selected client reviews." : "Reviews ordered by relevance."}</p>
             <a className="social-google-attribution" href={reviewsUrl} translate="no">Google Maps</a>
           </div>
           {reviews.reviews.map((review) => (

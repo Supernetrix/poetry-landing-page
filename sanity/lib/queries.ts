@@ -49,3 +49,9 @@ export const INSTAGRAM_REELS_QUERY = defineQuery(
     "thumbnailUrl": thumbnail.asset->url
   }`
 )
+
+export const GOOGLE_REVIEWS_QUERY = defineQuery(
+  `*[_type == "googleReview"] | order(coalesce(order, 0) asc, reviewDate desc, _createdAt desc){
+    _id, author, rating, text, reviewDate, url
+  }`
+)

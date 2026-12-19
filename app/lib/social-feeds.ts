@@ -1,8 +1,8 @@
 import "server-only";
 import { client } from "@/sanity/lib/client";
-import { INSTAGRAM_REELS_QUERY } from "@/sanity/lib/queries";
+import { GOOGLE_REVIEWS_QUERY, INSTAGRAM_REELS_QUERY } from "@/sanity/lib/queries";
 import { YOUTUBE_CHANNEL_ID, normalizeReels, type ReelDocument } from "./social";
-import { fetchGoogleReviews } from "./google-reviews";
+import { fetchGoogleReviews, normalizeCmsGoogleReviews, type CmsGoogleReview } from "./google-reviews";
 import { parseYouTubeFeed } from "./youtube-feed";
 
 export async function getInstagramReels() {
@@ -33,7 +33,16 @@ export async function getYouTubeVideos() {
   }
 }
 
-export function getGoogleReviews() {
+export async function getGoogleReviews() {
+  try {
+    const documents = await client.withConfig({ useCdn: false, perspective: "published" }).fetch<CmsGoogleReview[]>(
+      GOOGLE_REVIEWS_QUERY, {}, { next: { revalidate: 60 }, timeout: 10000 },
+    );
+    const curated = normalizeCmsGoogleReviews(documents);
+    if (curated) return curated;
+  } catch {
+    console.warn("Google reviews could not be loaded from Sanity.");
+  }
   return fetchGoogleReviews({
     apiKey: process.env.GOOGLE_PLACES_API_KEY,
     placeId: process.env.GOOGLE_PLACE_ID,

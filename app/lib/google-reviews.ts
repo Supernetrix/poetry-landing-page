@@ -1,4 +1,29 @@
-import { GOOGLE_MAPS_URL, httpsUrl, type GoogleReviews } from "./social";
+import { GOOGLE_MAPS_URL, googleReviewSource, httpsUrl, type GoogleReviews } from "./social";
+
+export type CmsGoogleReview = {
+  _id: string;
+  author?: string | null;
+  rating?: number | null;
+  text?: string | null;
+  reviewDate?: string | null;
+  url?: string | null;
+};
+
+export function normalizeCmsGoogleReviews(documents: CmsGoogleReview[]): GoogleReviews | null {
+  const reviews = documents.flatMap((review) => {
+    const author = review.author?.trim();
+    const text = review.text?.trim();
+    const rating = review.rating;
+    const url = googleReviewSource(review.url);
+    if (!author || !text || !url || typeof rating !== "number" || !Number.isInteger(rating) || rating < 1 || rating > 5) return [];
+    const date = review.reviewDate ? new Date(`${review.reviewDate}T00:00:00Z`) : null;
+    const relativeTime = date && !Number.isNaN(date.getTime())
+      ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(date)
+      : "";
+    return [{ id: review._id, author, text, rating, url, authorUrl: null, authorPhoto: null, relativeTime }];
+  }).slice(0, 3);
+  return reviews.length ? { source: "cms", rating: null, count: null, url: GOOGLE_MAPS_URL, reviews } : null;
+}
 
 type GooglePlace = {
   rating?: number;

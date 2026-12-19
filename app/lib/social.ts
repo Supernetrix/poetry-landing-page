@@ -4,12 +4,14 @@ export const INSTAGRAM_HANDLE = "poetrydesigns_";
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 export const LINKEDIN_URL = "https://in.linkedin.com/company/poetry-design";
 export const GOOGLE_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Poetry+Designs&query_place_id=ChIJOzi0tAQSrjsRvYVdk-XpYeE";
+export const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3887.86880003358!2d77.748603!3d12.9802423!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1204b4b4383b%3A0xe161e9e5935d85bd!2sPoetry%20Designs!5e0!3m2!1sen!2sin!4v1797672870123!5m2!1sen!2sin";
 
 export const REEL_LAYOUTS = ["tall", "banner", "box", "top", "split"] as const;
 export type ReelLayout = (typeof REEL_LAYOUTS)[number];
 
 export type InstagramReel = {
   id: string;
+  kind: "reel" | "post";
   title: string;
   caption: string;
   embedUrl: string | null;
@@ -39,6 +41,7 @@ export type GoogleReview = {
 
 export type GoogleReviews = {
   source?: "cms";
+  checkedAt?: string;
   rating: number | null;
   count: number | null;
   url: string;
@@ -46,7 +49,7 @@ export type GoogleReviews = {
 };
 
 export type SocialMedia = {
-  kind: "youtube" | "instagram" | "video";
+  kind: "youtube" | "instagram" | "instagram-post" | "video";
   title: string;
   src: string;
   href: string | null;
@@ -119,6 +122,7 @@ export function normalizeReels(documents: ReelDocument[]): InstagramReel[] {
     const layout = REEL_LAYOUTS.find((value) => value === document.layout) ?? "box";
     return [{
       id: document._id,
+      kind: !videoUrl && embedUrl && new URL(embedUrl).pathname.startsWith("/p/") ? "post" : "reel",
       title: document.title.trim(),
       caption: document.caption?.trim() || document.title.trim(),
       embedUrl,

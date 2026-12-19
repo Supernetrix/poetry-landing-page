@@ -1,8 +1,8 @@
 import "server-only";
 import { client } from "@/sanity/lib/client";
-import { GOOGLE_REVIEWS_QUERY, INSTAGRAM_REELS_QUERY } from "@/sanity/lib/queries";
+import { GOOGLE_REVIEWS_QUERY, GOOGLE_REVIEW_SUMMARY_QUERY, INSTAGRAM_REELS_QUERY } from "@/sanity/lib/queries";
 import { YOUTUBE_CHANNEL_ID, normalizeReels, type ReelDocument } from "./social";
-import { fetchGoogleReviews, normalizeCmsGoogleReviews, type CmsGoogleReview } from "./google-reviews";
+import { fetchGoogleReviews, normalizeCmsGoogleReviews, type CmsGoogleReview, type CmsGoogleReviewSummary } from "./google-reviews";
 import { parseYouTubeFeed } from "./youtube-feed";
 
 export async function getInstagramReels() {
@@ -35,10 +35,13 @@ export async function getYouTubeVideos() {
 
 export async function getGoogleReviews() {
   try {
-    const documents = await client.withConfig({ useCdn: false, perspective: "published" }).fetch<CmsGoogleReview[]>(
-      GOOGLE_REVIEWS_QUERY, {}, { next: { revalidate: 60 }, timeout: 10000 },
-    );
-    const curated = normalizeCmsGoogleReviews(documents);
+    const reviewClient = client.withConfig({ useCdn: false, perspective: "published" });
+    const options = { next: { revalidate: 60 }, timeout: 10000 };
+    const [documents, summary] = await Promise.all([
+      reviewClient.fetch<CmsGoogleReview[]>(GOOGLE_REVIEWS_QUERY, {}, options),
+      reviewClient.fetch<CmsGoogleReviewSummary | null>(GOOGLE_REVIEW_SUMMARY_QUERY, {}, options),
+    ]);
+    const curated = normalizeCmsGoogleReviews(documents, summary);
     if (curated) return curated;
   } catch {
     console.warn("Google reviews could not be loaded from Sanity.");

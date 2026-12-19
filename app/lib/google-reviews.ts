@@ -9,20 +9,40 @@ export type CmsGoogleReview = {
   url?: string | null;
 };
 
-export function normalizeCmsGoogleReviews(documents: CmsGoogleReview[]): GoogleReviews | null {
+export type CmsGoogleReviewSummary = {
+  rating?: number | null;
+  count?: number | null;
+  checkedAt?: string | null;
+  url?: string | null;
+};
+
+function formatReviewDate(value?: string | null) {
+  const date = value ? new Date(`${value}T00:00:00Z`) : null;
+  return date && !Number.isNaN(date.getTime())
+    ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(date)
+    : "";
+}
+
+export function normalizeCmsGoogleReviews(documents: CmsGoogleReview[], summary?: CmsGoogleReviewSummary | null): GoogleReviews | null {
   const reviews = documents.flatMap((review) => {
     const author = review.author?.trim();
     const text = review.text?.trim();
     const rating = review.rating;
     const url = googleReviewSource(review.url);
     if (!author || !text || !url || typeof rating !== "number" || !Number.isInteger(rating) || rating < 1 || rating > 5) return [];
-    const date = review.reviewDate ? new Date(`${review.reviewDate}T00:00:00Z`) : null;
-    const relativeTime = date && !Number.isNaN(date.getTime())
-      ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(date)
-      : "";
+    const relativeTime = formatReviewDate(review.reviewDate);
     return [{ id: review._id, author, text, rating, url, authorUrl: null, authorPhoto: null, relativeTime }];
   }).slice(0, 3);
-  return reviews.length ? { source: "cms", rating: null, count: null, url: GOOGLE_MAPS_URL, reviews } : null;
+  if (!reviews.length) return null;
+  const checkedAt = formatReviewDate(summary?.checkedAt);
+  const sourceUrl = googleReviewSource(summary?.url);
+  const rating = summary?.rating;
+  const count = summary?.count;
+  const valid = !!checkedAt && !!sourceUrl && typeof rating === "number" && rating >= 1 && rating <= 5 && typeof count === "number" && Number.isInteger(count) && count >= reviews.length;
+  return {
+    source: "cms", rating: valid ? rating : null, count: valid ? count : null,
+    url: sourceUrl ?? GOOGLE_MAPS_URL, ...(valid ? { checkedAt } : {}), reviews,
+  };
 }
 
 type GooglePlace = {

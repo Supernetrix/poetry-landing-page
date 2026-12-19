@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ENQUIRY_EMAIL } from "../lib/enquiry-email";
+import EnquiryForm from "./EnquiryForm";
 import ServicesStepper from "./ServicesStepper";
 import "./ServicesPage.css";
 
@@ -48,10 +47,12 @@ export default function ServicesPage() {
             </div>
             <h2>{service.title}</h2>
             <p>{service.body}</p>
-            <Link href={`mailto:${ENQUIRY_EMAIL}`} className="services-card__more">
-              Know more
-              <span className="services-card__arrow" aria-hidden="true" />
-            </Link>
+            <EnquiryForm
+              source="services"
+              buttonClassName="services-card__more"
+              label="Know more"
+              trailingIcon={<span className="services-card__arrow" aria-hidden="true" />}
+            />
           </li>
         ))}
       </ul>

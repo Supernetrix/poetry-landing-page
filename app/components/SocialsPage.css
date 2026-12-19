@@ -229,11 +229,13 @@
 
 .social-ig__item--split img {
   grid-column: 2;
+  grid-row: 1;
 }
 
 .social-ig__item--split .social-ig__caption {
   position: relative;
   grid-column: 1;
+  grid-row: 1;
   justify-content: center;
   padding: 18px 16px;
   background: #5f5348;
@@ -382,33 +384,6 @@
   color: var(--sv-title);
 }
 
-.social-reviews__rating {
-  display: flex;
-  align-items: baseline;
-  gap: 2px;
-  margin: 0;
-  line-height: 1;
-}
-
-.social-reviews__value {
-  font-family: var(--font-quote), "Playfair Display", Georgia, serif;
-  font-size: clamp(48px, 5.2vw, 64px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.social-reviews__outof {
-  font-family: var(--font-quote), "Playfair Display", Georgia, serif;
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 400;
-  color: var(--sv-muted);
-}
-
-.social-reviews__score .social-stars {
-  font-size: clamp(20px, 2.2vw, 28px);
-  letter-spacing: 0.14em;
-}
-
 .social-reviews__label {
   margin: 2px 0 0;
   font-family: var(--font-quote), "Playfair Display", Georgia, serif;
@@ -430,69 +405,124 @@
   line-height: 1.45;
 }
 
-.social-stars {
-  color: var(--sv-star);
-  letter-spacing: 0.12em;
-  font-size: 13px;
+.social-google-map {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: 200px;
+  margin-top: 4px;
+  border: 1px solid #e7e2da;
+  border-radius: 8px;
 }
 
 .social-review {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: space-between;
+  gap: 22px;
   margin: 0;
-  padding: 24px 22px 28px;
-  background: #ffffff;
-  color: var(--sv-title);
+  min-height: 300px;
+  min-width: 0;
+  padding: 36px 14px 20px;
+  border: 1px solid #e7e2da;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+  color: #382a21;
 }
 
 .social-review p {
-  margin: 0;
-  font-family: var(--font-quote), "Playfair Display", Georgia, serif;
-  font-size: 16px;
+  margin: 0 10px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.5;
+}
+
+.social-review__stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  color: #c9a04e;
+  font-size: 28px;
+  line-height: 1;
 }
 
 .social-review footer {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
+  margin-top: 3px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 19px 3px 0;
+  border-top: 1px solid #ded8d2;
 }
 
-.social-review cite {
-  font-family: var(--font-quote), "Playfair Display", Georgia, serif;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 500;
-}
-
-.social-review footer span {
-  font-size: 12px;
-  font-style: italic;
-  color: var(--sv-muted);
-}
-
-.social-review footer a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.social-review__person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 136px;
 }
 
 .social-review__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  margin-bottom: 6px;
+  object-fit: cover;
 }
 
-.social-google-attribution {
+.social-review__initials {
+  background: #eee5d9;
+  color: #90683e;
+  font-family: var(--font-quote), "Playfair Display", Georgia, serif;
+  font-size: 16px;
+}
+
+.social-review__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.social-review__identity > span {
+  font-size: 11px;
+  color: var(--sv-muted);
+}
+
+.social-review cite {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.social-review cite a {
+  color: inherit;
+}
+
+.social-review__source {
+  color: #90683e;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.social-google-caption {
+  margin: 0;
   color: #5e5e5e;
   font-size: 14px;
   font-weight: 400;
-  font-style: normal;
-  letter-spacing: normal;
-  white-space: nowrap;
+  line-height: 1.5;
 }
 
 .social-empty {
@@ -520,6 +550,17 @@
 
 .social-media--portrait {
   width: min(440px, calc(100vw - 32px), calc((100dvh - 160px) * 0.5625));
+}
+
+.social-media--instagram {
+  --instagram-embed-width: min(440px, calc(100vw - 56px));
+  width: calc(var(--instagram-embed-width) + 24px);
+  max-height: none;
+  overflow: hidden;
+  padding: 12px;
+  border-radius: 14px;
+  background: #faf9f6;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
 }
 
 .social-media__header {
@@ -557,6 +598,14 @@
   aspect-ratio: 9 / 16;
 }
 
+.social-media--instagram .social-media__player {
+  aspect-ratio: auto;
+  height: min(calc(var(--instagram-embed-width) * var(--instagram-media-ratio, 1.25) + 208px), calc(100dvh - 56px));
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
 .social-media__player iframe,
 .social-media__player video {
   display: block;
@@ -578,6 +627,51 @@
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.social-media--youtube {
+  width: min(78vw, calc((90dvh - 32px) * 16 / 9));
+  max-height: 90dvh;
+  overflow: visible;
+  background: #111;
+  color: #fff;
+}
+
+.social-media--youtube::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.social-media--youtube .social-media__header {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  z-index: 2;
+  padding: 0;
+}
+
+.social-media--youtube .social-media__header button {
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+}
+
+.social-media--youtube .social-media__player {
+  aspect-ratio: 16 / 9;
+}
+
+.social-media__youtube-source {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding: 6px 0;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+}
+
+@media (max-width: 768px) {
+  .social-media--youtube {
+    width: min(92vw, calc((100dvh - 104px) * 16 / 9));
+  }
 }
 
 .social-g {

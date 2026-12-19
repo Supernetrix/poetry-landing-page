@@ -5,7 +5,7 @@ import { EnquiryFields, EnquirySubmit } from "./EnquiryFields";
 import "./FloorPlanRequest.css";
 
 export default function EnquiryForm({ source, buttonClassName, label = "Enquire", trailingIcon }: {
-  source: "homepage" | "footer" | "ecoHomes";
+  source: "homepage" | "footer" | "ecoHomes" | "services";
   buttonClassName: string;
   label?: string;
   trailingIcon?: ReactNode;

@@ -11,5 +11,8 @@ export const structure: StructureResolver = (S) =>
               { field: 'order', direction: 'asc' },
               { field: 'name', direction: 'asc' },
             ]))
-        : item
+        : item.getId() === 'googleReviewSummary'
+          ? S.listItem().id('googleReviewSummary').title('Google Reviews Summary')
+              .child(S.document().schemaType('googleReviewSummary').documentId('googleReviewSummary').title('Google Reviews Summary'))
+          : item
     ))

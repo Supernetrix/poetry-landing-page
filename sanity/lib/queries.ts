@@ -55,3 +55,7 @@ export const GOOGLE_REVIEWS_QUERY = defineQuery(
     _id, author, rating, text, reviewDate, url
   }`
 )
+
+export const GOOGLE_REVIEW_SUMMARY_QUERY = defineQuery(
+  `*[_id == "googleReviewSummary" && _type == "googleReviewSummary"][0]{ rating, count, checkedAt, url }`
+)

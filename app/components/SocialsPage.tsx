@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import SocialMediaDialog from "./SocialMediaDialog";
-import { GOOGLE_MAPS_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_CHANNEL_URL, type GoogleReviews, type InstagramReel, type SocialMedia, type YouTubeVideo } from "../lib/social";
+import { GOOGLE_MAPS_EMBED_URL, GOOGLE_MAPS_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_CHANNEL_URL, type GoogleReviews, type InstagramReel, type SocialMedia, type YouTubeVideo } from "../lib/social";
 import "./SocialsPage.css";
 
 const STUDIO = [
@@ -14,13 +14,9 @@ const STUDIO = [
   { src: "/grandeur.jpg", category: "Ideas", title: "Light as a material", date: "Dec 08, 2023" },
 ] as const;
 
-function Stars({ rating }: { rating: number }) {
-  const filled = Math.max(0, Math.min(5, Math.round(rating)));
-  return (
-    <span className="social-stars" role="img" aria-label={`${rating} out of 5 stars`}>
-      <span aria-hidden="true">{"★".repeat(filled)}{"☆".repeat(5 - filled)}</span>
-    </span>
-  );
+function reviewerInitials(name: string) {
+  const words = name.trim().split(/\s+/);
+  return (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
 }
 
 function Band({
@@ -36,6 +32,7 @@ function Band({
   extra?: string;
   onClick?: (e: React.MouseEvent) => void;
 }) {
+  const external = href.startsWith("https://");
   return (
     <div className="social-band">
       <div className="social-band__label">
@@ -44,7 +41,7 @@ function Band({
       </div>
       <div className="social-band__meta">
         {extra ? <span>{extra}</span> : null}
-        <Link href={href} className="social-band__action" onClick={onClick}>
+        <Link href={href} className="social-band__action" onClick={onClick} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
           <strong>{action}</strong> <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -62,21 +59,21 @@ export default function SocialsPage({ reels, videos, reviews }: { reels: Instagr
   const playYouTube = (video: YouTubeVideo) => setMedia({
     kind: "youtube",
     title: video.title,
-    src: `https://www.youtube.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0&origin=${encodeURIComponent(window.location.origin)}`,
+    src: `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`,
     href: `https://www.youtube.com/watch?v=${video.id}`,
     portrait: video.isShort,
   });
 
-  const playReel = (reel: InstagramReel) => {
+  const openInstagram = (reel: InstagramReel) => {
     const src = reel.videoUrl || reel.embedUrl;
     if (!src) return;
     setMedia({
-      kind: reel.videoUrl ? "video" : "instagram",
+      kind: reel.kind === "post" ? "instagram-post" : reel.videoUrl ? "video" : "instagram",
       title: reel.title,
       src,
       href: reel.embedUrl ? reel.embedUrl.replace(/embed\/$/, "") : null,
       poster: reel.thumbnail,
-      portrait: true,
+      portrait: reel.kind === "reel",
     });
   };
 
@@ -116,9 +113,9 @@ export default function SocialsPage({ reels, videos, reviews }: { reels: Instagr
         {reels.length ? <ul className="social-ig">
           {reels.map((reel) => (
             <li key={reel.id} className={`social-ig__item social-ig__item--${reel.layout}`}>
-              <button type="button" className="social-reel" onClick={() => playReel(reel)} aria-label={`Play ${reel.title}`}>
+              <button type="button" className="social-reel" onClick={() => openInstagram(reel)} aria-label={`${reel.kind === "post" ? "View" : "Play"} ${reel.title}`} aria-haspopup="dialog">
                 {reel.thumbnail ? <Image src={reel.thumbnail} alt="" width={640} height={800} sizes="(max-width: 700px) 100vw, 33vw" /> : <span className="social-reel__cover" />}
-                <span className="social-yt__play is-small" aria-hidden="true" />
+                {reel.kind === "reel" ? <span className="social-yt__play is-small" aria-hidden="true" /> : null}
                 <span className="social-ig__caption">
                   <span>{reel.caption}</span>
                   <span className="social-ig__caption-rule" aria-hidden="true" />
@@ -157,32 +154,40 @@ export default function SocialsPage({ reels, videos, reviews }: { reels: Instagr
         </div> : <p className="social-empty">Our latest films are available on the Poetry YouTube channel.</p>}
       </section>
 
-      <section className="socials-block" aria-labelledby="social-reviews-title">
+      <section id="google-reviews" className="socials-block" aria-labelledby="social-reviews-title">
         <Band label="What our clients say" href={reviewsUrl} action="Read all reviews" />
         <h2 id="social-reviews-title" className="sr-only">
           What our clients say
         </h2>
         {reviews ? <div className="social-reviews">
           <div className="social-reviews__score">
-            {reviews.rating !== null ? <p className="social-reviews__rating">
-              <span className="social-reviews__value">{reviews.rating.toFixed(1)}</span>
-              <span className="social-reviews__outof">/ 5</span>
-            </p> : null}
-            {reviews.rating !== null ? <Stars rating={reviews.rating} /> : null}
             <p className="social-reviews__label">Google Reviews</p>
-            {reviews.count !== null ? <p className="social-reviews__tagline">{reviews.count} reviews</p> : null}
-            <p className="social-reviews__tagline">{reviews.source === "cms" ? "Selected client reviews." : "Reviews ordered by relevance."}</p>
-            <a className="social-google-attribution" href={reviewsUrl} translate="no">Google Maps</a>
+            <p className="social-reviews__tagline">Selected client reviews.</p>
+            <iframe
+              className="social-google-map"
+              title="Poetry Designs office on Google Maps"
+              src={GOOGLE_MAPS_EMBED_URL}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+            <p className="social-google-caption">Visit us in Whitefield, Bengaluru.</p>
           </div>
           {reviews.reviews.map((review) => (
             <blockquote key={review.id} className="social-review">
-              <Stars rating={review.rating} />
               <p>“{review.text}”</p>
+              <div className="social-review__stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                {Array.from({ length: 5 }, (_, index) => <span key={index} aria-hidden="true">{index < Math.round(review.rating) ? "★" : "☆"}</span>)}
+              </div>
               <footer>
-                {review.authorPhoto ? <Image className="social-review__avatar" src={review.authorPhoto} alt="" width={36} height={36} unoptimized /> : null}
-                <cite>{review.authorUrl ? <a href={review.authorUrl} target="_blank" rel="noopener noreferrer">{review.author}</a> : review.author}</cite>
-                <span>{review.relativeTime}</span>
-                <a href={review.url || reviewsUrl} target="_blank" rel="noopener noreferrer">Read on Google Maps ↗</a>
+                <div className="social-review__person">
+                  {review.authorPhoto ? <Image className="social-review__avatar" src={review.authorPhoto} alt="" width={36} height={36} unoptimized /> : <span className="social-review__avatar social-review__initials" aria-hidden="true">{reviewerInitials(review.author)}</span>}
+                  <div className="social-review__identity">
+                    <cite>{review.authorUrl ? <a href={review.authorUrl} target="_blank" rel="noopener noreferrer">{review.author}</a> : review.author}</cite>
+                    {review.relativeTime ? <span>{review.relativeTime}</span> : null}
+                  </div>
+                </div>
+                <a className="social-review__source" href={review.url || reviewsUrl} target="_blank" rel="noopener noreferrer">Read on Google Maps ↗</a>
               </footer>
             </blockquote>
           ))}
@@ -296,10 +301,10 @@ export default function SocialsPage({ reels, videos, reviews }: { reels: Instagr
         </div>
         <span className="socials-close__rule" aria-hidden="true" />
         <nav aria-label="Social links">
-          <Link href={INSTAGRAM_URL}>Instagram</Link>
-          <Link href={YOUTUBE_CHANNEL_URL}>YouTube</Link>
-          <Link href={reviewsUrl}>Google</Link>
-          <Link href={LINKEDIN_URL}>LinkedIn</Link>
+          <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</Link>
+          <Link href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">YouTube</Link>
+          <Link href={reviewsUrl} target="_blank" rel="noopener noreferrer">Google</Link>
+          <Link href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</Link>
         </nav>
       </footer>
       {media ? <SocialMediaDialog media={media} onClose={() => setMedia(null)} /> : null}

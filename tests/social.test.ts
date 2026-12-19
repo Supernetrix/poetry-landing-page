@@ -65,6 +65,16 @@ test("CMS normalization keeps playable reels and excludes missing or unsafe sour
   assert.equal(reels[1].caption, "Detail");
 });
 
+test("Instagram photo posts are distinguished from reels and uploaded videos", () => {
+  const items = normalizeReels([
+    { _id: "post", title: "A photo", reelUrl: "https://www.instagram.com/poetrydesigns_/p/DeeXV2MDXWk/" },
+    { _id: "reel", title: "A reel", reelUrl: "https://www.instagram.com/poetrydesigns_/reel/DgAATHQSmtS/" },
+    { _id: "video", title: "Uploaded video", reelUrl: "https://www.instagram.com/p/Example/", videoUrl: "https://cdn.sanity.io/video.mp4" },
+  ]);
+  assert.deepEqual(items.map((item) => item.kind), ["post", "reel", "reel"]);
+  assert.equal(items[0].embedUrl, "https://www.instagram.com/p/DeeXV2MDXWk/embed/");
+});
+
 function entry(id: string, published: string, title = "House &amp; garden", isShort = false) {
   return `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${published}</published><link href="https://www.youtube.com/${isShort ? "shorts/" : "watch?v="}${id}"/><media:group><media:title>Not the title</media:title></media:group></entry>`;
 }
@@ -147,6 +157,18 @@ test("CMS reviews reject incomplete, unrelated or invalid review records so the 
     { ...validFields, url: "https://www.google.com/search?q=review" },
     { ...validFields, url: null },
   ]), null);
+});
+
+test("CMS review summary displays verified overall rating and count independently of featured reviews", () => {
+  const selected = [{ _id: "one", author: "Reviewer", text: "Review", rating: 5, url: "https://maps.app.goo.gl/example" }];
+  const summary = { rating: 4.7, count: 18, checkedAt: "2026-12-19", url: "https://www.google.com/maps/place/example" };
+  const result = normalizeCmsGoogleReviews(selected, summary);
+  assert.equal(result?.rating, 4.7);
+  assert.equal(result?.count, 18);
+  assert.equal(result?.checkedAt, "19 Dec 2026");
+  assert.equal(result?.reviews[0].rating, 5);
+  assert.equal(normalizeCmsGoogleReviews(selected, { ...summary, count: 0 })?.count, null);
+  assert.equal(normalizeCmsGoogleReviews(selected, { ...summary, checkedAt: null })?.rating, null);
 });
 
 test("Google reviews stay inactive without both settings and make no API calls", async () => {

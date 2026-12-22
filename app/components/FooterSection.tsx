@@ -1,7 +1,6 @@
 "use client";
 
 import { useMobile } from "../hooks/useMobile";
-import { ENQUIRY_EMAIL } from "../lib/enquiry-email";
 import EnquiryForm from "./EnquiryForm";
 
 export default function FooterSection() {
@@ -93,12 +92,6 @@ export default function FooterSection() {
               CONTACT
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <a
-                href={`mailto:${ENQUIRY_EMAIL}`}
-                style={{ fontSize: 13, fontWeight: 400, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", overflowWrap: "anywhere" }}
-              >
-                {ENQUIRY_EMAIL}
-              </a>
               <a
                 href="https://wa.me/919686051249"
                 style={{ fontSize: 13, fontWeight: 400, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em" }}

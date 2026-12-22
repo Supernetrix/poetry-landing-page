@@ -15,12 +15,15 @@ export default function Home() {
         imageSrc="/greener-homes.png"
         imageAlt="Greener home with brick facade and integrated planting"
         lines={["Building", "Greener Homes", "For a Better", "Future"]}
+        hideImageOnMobile
       />
       <QuoteSplit
         imageSide="left"
         imageSrc="/spaces.jpg"
         imageAlt="Sunlit verandah overlooking a garden"
         lines={["Spaces That", "Uplift Your", "Lifestyle"]}
+        naturalImageOnMobile
+        mobileQuoteSpacing
       />
       <QuoteSplit
         imageSide="right"
@@ -39,6 +42,7 @@ export default function Home() {
         imageSrc="/meticulous.png"
         imageAlt="Annotated architectural elevation of a residence"
         lines={["Meticulous", "Planning for", "Every Project"]}
+        mobileQuoteSpacing
       />
       <FooterSection />
     </main>

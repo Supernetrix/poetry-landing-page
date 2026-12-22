@@ -44,7 +44,12 @@
 
 @media (max-width: 600px) {
   .concept-spread__panel {
-    height: 45vh;
-    min-height: 330px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .concept-spread__panel img {
+    height: auto;
+    object-fit: contain;
   }
 }

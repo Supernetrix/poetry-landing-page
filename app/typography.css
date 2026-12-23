@@ -11,6 +11,10 @@
     --content-weight: 500;
   }
 
+  .project-detail__band-copy > h2 {
+    --content-weight: 700;
+  }
+
   :where(h3, h4, button, label, .eco-action, .services-card h2,
     .eco-collage__label, .social-yt__copy strong) {
     --content-family: var(--font-body), sans-serif;

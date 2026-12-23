@@ -2,6 +2,7 @@
 
 import { useMobile } from "../hooks/useMobile";
 import EnquiryForm from "./EnquiryForm";
+import Link from "next/link";
 
 export default function FooterSection() {
   const isMobile = useMobile();
@@ -107,14 +108,23 @@ export default function FooterSection() {
               NAVIGATE
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {["Home", "Portfolio", "Certifications", "About", "FAQ"].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
+              {[
+                ["Home", "/"],
+                ["Our Story", "/ourstory"],
+                ["Projects", "/projects"],
+                ["Services", "/services"],
+                ["Certifications", "/certifications"],
+                ["Eco Homes", "/ecohomes"],
+                ["Careers", "/careers"],
+                ["Social", "/social"],
+              ].map(([label, href]) => (
+                <Link
+                  key={href}
+                  href={href}
                   style={{ fontSize: 13, fontWeight: 300, opacity: 0.65, color: "var(--c-bg)", textDecoration: "none", letterSpacing: "0.02em" }}
                 >
-                  {item}
-                </a>
+                  {label}
+                </Link>
               ))}
             </div>
           </div>

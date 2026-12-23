@@ -43,8 +43,8 @@ function imageUrl(source?: SanityImageSource): string | null {
 function overlay(project: MosaicProject) {
   // Existing CMS entries keep plot dimensions and built-up area in one field.
   const [plot, builtUpArea] = project.scale?.trim().split(/\s*(?:[\u00b7\u2022|\u2013\u2014-]|\r?\n)\s*(?=approx\b)/i, 2) ?? [];
-  const primary = plot ? `Plot size: ${plot.replace(/^plot:\s*/i, "")}` : project.name;
-  const builtUpLabel = builtUpArea?.replace(/^approx\.?\s*/i, "BUA: ");
+  const primary = plot ? `Plot: ${plot.replace(/^plot:\s*/i, "")}` : project.name;
+  const builtUpLabel = builtUpArea?.replace(/^approx\.?\s*/i, "BUA: ").replace(/\s+built[\s-]+up\s*$/i, "");
   const secondary = [project.location, project.year].filter(Boolean).join("  ·  ");
   return { primary, builtUpArea: builtUpLabel, secondary };
 }

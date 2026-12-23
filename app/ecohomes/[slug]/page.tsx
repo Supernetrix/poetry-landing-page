@@ -56,7 +56,7 @@ export default async function EcoProjectPage({ params }: Props) {
   return (
     <main className="eco-detail-screen">
       <div className="eco-page eco-detail">
-        <Link className="eco-action" href="/ecohomes"><span aria-hidden="true">&larr;</span> Back to Eco Homes</Link>
+        <Link className="eco-action" href="/ecohomes#eco-collage-title"><span aria-hidden="true">&larr;</span> Back to Eco Homes</Link>
         <header className="eco-detail__heading">
           <div className="eco-detail__title">
             <h1>{heading}</h1>

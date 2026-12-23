@@ -1,0 +1,36 @@
+/* Public page content only. Site chrome keeps its existing typography. */
+@scope (body > main) to (#footer, .socials-close, nav, .black-hero__header) {
+  :scope {
+    --content-family: var(--font-body), sans-serif;
+    --content-weight: 400;
+  }
+
+  /* Role assignments inherit through nested spans, links and emphasis. */
+  :where(h1, h2) {
+    --content-family: var(--font-quote), Georgia, serif;
+    --content-weight: 500;
+  }
+
+  :where(h3, h4, button, label, .eco-action, .services-card h2,
+    .eco-collage__label, .social-yt__copy strong) {
+    --content-family: var(--font-body), sans-serif;
+    --content-weight: 500;
+  }
+
+  :where(.quote-type, .quote-panel) {
+    --content-family: var(--font-quote), Georgia, serif;
+    --content-weight: 400;
+  }
+
+  .quote-text {
+    --content-weight: 400;
+  }
+
+  /* Page components include inline typography; keep role rules authoritative. */
+  :where(h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea,
+    label, li, dt, dd, blockquote, cite, figcaption, small, strong, em, summary,
+    div:not(:has(*)), .quote-type__copy, .quote-type__mark) {
+    font-family: var(--content-family) !important;
+    font-weight: var(--content-weight) !important;
+  }
+}

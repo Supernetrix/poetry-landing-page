@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import { Allura, Barlow, Playfair_Display } from "next/font/google";
+import { Allura, Barlow, Playfair_Display, Poppins } from "next/font/google";
 import SiteHeader from "./components/SiteHeader";
 import "./globals.css";
+import "./typography.css";
+
+const poppins = Poppins({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 const barlow = Barlow({
   weight: ["300", "400", "500", "600", "800"],
@@ -35,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${barlow.variable} ${playfair.variable} ${allura.variable} h-full antialiased`}>
+    <html lang="en" className={`${barlow.variable} ${playfair.variable} ${allura.variable} ${poppins.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         {children}
